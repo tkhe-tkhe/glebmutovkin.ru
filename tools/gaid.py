@@ -37,7 +37,7 @@ s = open(ISHODNIK, encoding='utf-8').read()
 # <aside class="callout">, схемы <figure class="flow">, источники <ol class="sources">.
 # Ветки не смешиваем: правка в одной не должна ронять другую.
 INSTRUKCIYA = '<div class="cover" id="top">' in s
-SPRAVOCHNIK = not INSTRUKCIYA and "<section class='cover'>" not in s
+SPRAVOCHNIK = not INSTRUKCIYA and not re.search(r"<section class=['\"]cover['\"]>", s)
 
 # Что скармливаем pandoc для EPUB. Обычно сам исходник; ветка «инструкция»
 # подменяет его очищенным телом: в её исходнике вся оснастка страницы
@@ -240,12 +240,25 @@ if INSTRUKCIYA:
 
 elif not SPRAVOCHNIK:
     # --- обложка: название, подводка, подпись ------------------------------------
-    oblozhka = re.search(r"<section class='cover'>(.*?)</section>", s, re.S)
+    # Генератор этих гайдов пишет атрибуты то в одинарных кавычках (август 2026),
+    # то в двойных (версия 1.2 гайда про Logic, ноябрь 2026), и с ноября даёт
+    # заголовкам обложки id. Поэтому ниже кавычки в узорах — ['"], а теги
+    # заголовков — <h1[^>]*>.
+    oblozhka = re.search(r"<section class=['\"]cover['\"]>(.*?)</section>", s, re.S)
     nazvanie = podvodka = ''
+    data_ish = ''
     if oblozhka:
         o = oblozhka.group(1)
-        nazvanie = tekst(re.search(r'<h1>(.*?)</h1>', o, re.S).group(1))
-        h2 = re.search(r'<h2>(.*?)</h2>', o, re.S)
+        nazvanie = tekst(re.search(r'<h1[^>]*>(.*?)</h1>', o, re.S).group(1))
+        h2 = re.search(r'<h2[^>]*>(.*?)</h2>', o, re.S)
+        # дата редакции с обложки: «версия 1.2 · 19 ноября 2026» -> «Ноябрь 2026»
+        MESYACY = {'января': 'Январь', 'февраля': 'Февраль', 'марта': 'Март',
+                   'апреля': 'Апрель', 'мая': 'Май', 'июня': 'Июнь', 'июля': 'Июль',
+                   'августа': 'Август', 'сентября': 'Сентябрь', 'октября': 'Октябрь',
+                   'ноября': 'Ноябрь', 'декабря': 'Декабрь'}
+        d = re.search(r'(\d{1,2}) (' + '|'.join(MESYACY) + r') (\d{4})', tekst(o))
+        if d:
+            data_ish = f'{MESYACY[d.group(2)]} {d.group(3)}'
         podvodka = tekst(h2.group(1)) if h2 else ''
         # обложка иногда набрана капслоком («UAD PLUG-INS») — в каталоге сайта это
         # крик. Тогда берём написание из <title> документа, до тире.
@@ -276,21 +289,21 @@ elif not SPRAVOCHNIK:
 
     # --- отрезаем всё, что заменяется оснасткой сайта ------------------------------
     s = re.sub(r'<nav>.*?</nav>', '', s, flags=re.S)                 # своё оглавление
-    s = re.sub(r"<section class='cover'>.*?</section>", '', s, flags=re.S)
-    s = re.sub(r"<a class='top'.*?</a>", '', s, flags=re.S)          # кнопка «наверх»
+    s = re.sub(r"<section class=['\"]cover['\"]>.*?</section>", '', s, flags=re.S)
+    s = re.sub(r"<a class=['\"]top['\"].*?</a>", '', s, flags=re.S)          # кнопка «наверх»
     s = re.sub(r'<input[^>]*>', '', s)                               # свой поиск по гайду
-    s = re.sub(r"<p id='empty'.*?</p>", '', s, flags=re.S)
+    s = re.sub(r"<p id=['\"]empty['\"].*?</p>", '', s, flags=re.S)
     telo = s[s.find('<h1'):s.rfind('</main>')]
 
     # --- источники: свой блок внизу ------------------------------------------------
-    i = telo.find("<h1 id='sources'")
+    i = re.search(r"<h1 id=['\"]sources['\"]", telo).start()
     hvost, telo = telo[i:], telo[:i]
 
     svepka = re.search(r'<p>(.*?)</p>', hvost, re.S)
     istochniki = {}
     for m in re.finditer(
-        r"<div class='source' id='src-([^']+)'><strong>[^<]+</strong>\s*—\s*(.*?)"
-        r"<a href='([^']+)'>.*?</a></div>",
+        r"<div class=['\"]source['\"] id=['\"]src-([^'\"]+)['\"]><strong>[^<]+</strong>\s*—\s*(.*?)"
+        r"<a href=['\"]([^'\"]+)['\"]>.*?</a></div>",
         hvost,
         re.S,
     ):
@@ -300,14 +313,14 @@ elif not SPRAVOCHNIK:
     # --- карточки: у каждой свой id, по нему строится второй уровень оглавления ----
     karty = []
     for m in re.finditer(
-        r"<article class='plugin-card' id='([^']+)'[^>]*>\s*<h2>(.*?)</h2>", telo, re.S
+        r"<article class=['\"]plugin-card['\"] id=['\"]([^'\"]+)['\"][^>]*>\s*<h2[^>]*>(.*?)</h2>", telo, re.S
     ):
         karty.append({'id': m.group(1), 'label': tekst(m.group(2))})
 
-    telo = re.sub(r"<article class='plugin-card' id='([^']+)'[^>]*>", r'<section id="\1">', telo)
+    telo = re.sub(r"<article class=['\"]plugin-card['\"] id=['\"]([^'\"]+)['\"][^>]*>", r'<section id="\1">', telo)
     telo = telo.replace('</article>', '</section>')
-    telo = re.sub(r"<section class='category'>", '<section>', telo)
-    telo = re.sub(r"<span class='status'>(.*?)</span>", r'<div class="status">\1</div>', telo,
+    telo = re.sub(r"<section class=['\"]category['\"]>", '<section>', telo)
+    telo = re.sub(r"<span class=['\"]status['\"]>(.*?)</span>", r'<div class="status">\1</div>', telo,
                   flags=re.S)
 
     # --- заголовки на уровень ниже: h1 исходника = раздел = h2 на сайте -----------
@@ -329,24 +342,25 @@ elif not SPRAVOCHNIK:
         return f'<div class="{klass}">' + (f'<b>{metka}</b>' if metka else '') + vnutri + '</div>'
 
 
-    telo = re.sub(r"<(?:aside|div) class='callout ?([a-z]*)'>(.*?)</(?:aside|div)>", vrezka, telo,
+    telo = re.sub(r"<(?:aside|div) class=['\"]callout ?([a-z]*)['\"]>(.*?)</(?:aside|div)>", vrezka, telo,
                   flags=re.S)
 
     # --- таблицы, пути в интерфейсе, сноски, ссылки -------------------------------
-    telo = telo.replace("<div class='table-wrap'>", '<div class="tbl">')
-    telo = re.sub(r"<span class='app'>(.*?)</span>", r'<code class="ui">\1</code>', telo, flags=re.S)
+    telo = re.sub(r"<div class=['\"]table-wrap['\"]>", '<div class="tbl">', telo)
+    telo = re.sub(r"<span class=['\"]app['\"]>(.*?)</span>", r'<code class="ui">\1</code>', telo, flags=re.S)
     telo = re.sub(
         r'<a class="cite" href="#src-([^"]+)">\[[^\]]+\]</a>',
         r'<a class="ref" href="#src-\1">\1</a>',
         telo,
     )
     telo = re.sub(
-        r"<a href='(https?://[^']+)'>",
+        r"<a href=['\"](https?://[^'\"]+)['\"]>",
         r'<a class="link" href="\1" target="_blank" rel="noopener">',
         telo,
     )
     telo = telo.replace('<figure>', '<figure class="risunok">')
-    telo = re.sub(r"'", '"', telo)  # исходник в одинарных кавычках, приводим к одному виду
+    # кавычки атрибутов — к одному виду; только внутри тегов, апостроф в тексте не трогаем
+    telo = re.sub(r'<[^>]+>', lambda m: m.group(0).replace("'", '"'), telo)
 
     # --- список источников внизу ---------------------------------------------------
     punkty = ''.join(
@@ -380,8 +394,8 @@ elif not SPRAVOCHNIK:
         'title': nazvanie,
         'lede': podvodka,
         'oblast': 'звук',
-        'data': 'Август 2026',
-        'god': '2026',
+        'data': data_ish or BYLO.get('data', ''),
+        'god': data_ish.split()[-1] if data_ish else BYLO.get('god', ''),
         'toc': toc,
         'istochniki': istochniki,
         'slov': slov,

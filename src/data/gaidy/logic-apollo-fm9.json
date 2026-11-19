@@ -3,7 +3,7 @@
  "title": "Logic Pro + UA Apollo Twin X Gen 2",
  "lede": "Запись, мониторинг, плагины, FM9 и сведение",
  "oblast": "звук",
- "data": "Август 2026",
+ "data": "Ноябрь 2026",
  "god": "2026",
  "toc": [
   {
@@ -19,6 +19,11 @@
   {
    "href": "#latency-model",
    "label": "Что именно называется задержкой",
+   "uroven": 1
+  },
+  {
+   "href": "#low-latency-mode",
+   "label": "Low Latency Monitoring Mode и Limit",
    "uroven": 1
   },
   {
@@ -43,7 +48,12 @@
   },
   {
    "href": "#fm9",
-   "label": "Fractal FM9: три рабочих сценария",
+   "label": "Fractal FM9: четыре рабочих сценария",
+   "uroven": 1
+  },
+  {
+   "href": "#radial-jcr",
+   "label": "Radial JCR: аппаратный re-amp",
    "uroven": 1
   },
   {
@@ -109,6 +119,10 @@
    "title": "Aggregate Audio Devices on macOS",
    "url": "https://support.apple.com/en-ie/HT202000"
   },
+  "Apple-5": {
+   "title": "Work with plug-in latencies and Low Latency Monitoring mode",
+   "url": "https://support.apple.com/guide/logicpro/work-with-plug-in-latencies-lgcpe11997ba/mac"
+  },
   "UA-1": {
    "title": "UAD Console overview and direct monitoring",
    "url": "https://help.uaudio.com/hc/en-us/articles/25347160337556-UAD-Console-Overview"
@@ -166,7 +180,7 @@
    "url": "https://www.fractalaudio.com/fm9-downloads/"
   },
   "Fractal-2": {
-   "title": "FM9 Owner&#x27;s Manual: USB audio and re-amping",
+   "title": "FM9 Owner's Manual: USB audio and re-amping",
    "url": "https://www.fractalaudio.com/downloads/manuals/FM9/FM9-Owners-Manual.pdf"
   },
   "IK-1": {
@@ -184,8 +198,28 @@
   "Oktava-1": {
    "title": "Oktava MK-105 official specifications",
    "url": "https://oktavatula.com/catalog/vse_mikrofony/mk_105_stereopara/"
+  },
+  "dbx-1": {
+   "title": "dbx dB12 Active Direct Box Owner’s Manual",
+   "url": "https://www.harmanaudio.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwe78558e7/pdfs/db12_OM_EN.pdf"
+  },
+  "dbx-2": {
+   "title": "dbx dB10 Passive Direct Box Owner’s Manual",
+   "url": "https://www.harmanaudio.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dw6debfb8d/pdfs/db10_OM_EN.pdf"
+  },
+  "Radial-1": {
+   "title": "Radial JCR Reamp User Guide, 2025",
+   "url": "https://www.radialeng.com/wp-content/uploads/2025/04/JCReamp-user-guide-WEB-04-2025.pdf"
+  },
+  "Radial-2": {
+   "title": "Radial JCR specifications",
+   "url": "https://www.radialeng.com/product/jcr/specifications"
+  },
+  "Radial-3": {
+   "title": "Radial JCR features and controls",
+   "url": "https://www.radialeng.com/product/jcr/features"
   }
  },
- "slov": 4932,
- "min": 31
+ "slov": 6986,
+ "min": 44
 }
