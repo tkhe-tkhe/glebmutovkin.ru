@@ -19,14 +19,19 @@ name: Выкладка на хостинг
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   # Кнопка «запустить вручную» на вкладке Actions — на случай, если нужно
-  # перевыложить сайт без нового коммита.
+  # перевыложить сайт без нового коммита. Для выкладки выбираем main.
   workflow_dispatch:
 
 # Две одновременные выкладки затёрли бы друг друга на полпути.
 concurrency:
-  group: deploy
+  group: deploy-${{ github.ref }}
   cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
   vylozhit:
@@ -34,10 +39,12 @@ jobs:
 
     steps:
       - name: Забрать репозиторий
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Поставить Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -61,21 +68,25 @@ jobs:
       # Хостинг nic.ru предъявляет ключ хоста только старого типа ssh-rsa
       # (подпись SHA-1). OpenSSH 9 на раннере такие не принимает по умолчанию,
       # поэтому разрешаем этот тип явно — точечно, только для этого соединения.
-      - name: Положить ключ
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -t rsa -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
-          test -s ~/.ssh/known_hosts || { echo "не удалось снять ключ хоста"; exit 1; }
-
+      # .github/nicru-known-hosts содержит проверенный публичный ключ хоста.
       # --delete убирает с сервера то, чего больше нет в сборке: переименовал
       # страницу — старая не остаётся висеть по своему адресу.
       - name: Залить dist на хостинг
+        if: github.ref == 'refs/heads/main'
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_PATH: ${{ secrets.SSH_PATH }}
         run: |
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          unset SSH_KEY
           rsync -az --delete --omit-dir-times --no-perms \
-            -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=yes -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa" \
-            dist/ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.SSH_PATH }}/"
+            -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=yes -o GlobalKnownHostsFile=/dev/null -o UserKnownHostsFile='$GITHUB_WORKSPACE/.github/nicru-known-hosts' -o UpdateHostKeys=no -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa" \
+            dist/ "$SSH_USER@$SSH_HOST:$SSH_PATH/"
 
       - name: Готово
+        if: github.ref == 'refs/heads/main'
         run: echo "Выложено на https://glebmutovkin.ru"
