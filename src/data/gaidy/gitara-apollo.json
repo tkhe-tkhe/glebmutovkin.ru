@@ -1,0 +1,309 @@
+{
+ "slug": "gitara-apollo",
+ "title": "Гитара через Apollo: звук, запись, плагины",
+ "lede": "Какой звук включить, как за один дубль записать перегруз и чистый DI и какой плагин взять под задачу",
+ "oblast": "звук",
+ "data": "Декабрь 2026",
+ "god": "2026",
+ "kak_chitat": "Рабочая памятка под мою конфигурацию: Apollo Twin X Gen 2, FM9, Logic Pro, электрогитара, бас и Takamine. «Ты» здесь — обращение к самому себе. Источников — {n}. Что проверено с живой гитарой, а что ещё нет, перечислено в конце. На другом железе уровни и настройки будут другими.",
+ "slov": 8265,
+ "min": 52,
+ "toc": [
+  {
+   "href": "#main",
+   "label": "Главное за минуту",
+   "uroven": 1
+  },
+  {
+   "href": "#paths",
+   "label": "Два пути звука",
+   "uroven": 1
+  },
+  {
+   "href": "#setup",
+   "label": "Подготовка: один раз",
+   "uroven": 1
+  },
+  {
+   "href": "#setup-console",
+   "label": "Console",
+   "uroven": 2
+  },
+  {
+   "href": "#setup-logic",
+   "label": "Проект Logic",
+   "uroven": 2
+  },
+  {
+   "href": "#setup-presets",
+   "label": "Свои «пресеты», как на FM9",
+   "uroven": 2
+  },
+  {
+   "href": "#record",
+   "label": "Запись «перегруз + DI» по шагам",
+   "uroven": 1
+  },
+  {
+   "href": "#two-takes",
+   "label": "Два дубля: сначала аккорды, потом фраза",
+   "uroven": 2
+  },
+  {
+   "href": "#save",
+   "label": "Сохранить файлы",
+   "uroven": 2
+  },
+  {
+   "href": "#cards",
+   "label": "Что написано в карточке → что делать",
+   "uroven": 1
+  },
+  {
+   "href": "#sounds",
+   "label": "Звуки: что включить и что крутить",
+   "uroven": 1
+  },
+  {
+   "href": "#clean",
+   "label": "Чистый",
+   "uroven": 2
+  },
+  {
+   "href": "#crunch",
+   "label": "Кранч",
+   "uroven": 2
+  },
+  {
+   "href": "#drive",
+   "label": "Перегруз",
+   "uroven": 2
+  },
+  {
+   "href": "#heavy",
+   "label": "Дисторшн: тяжёлый звук",
+   "uroven": 2
+  },
+  {
+   "href": "#low",
+   "label": "7 и 8 струн, низкий строй",
+   "uroven": 2
+  },
+  {
+   "href": "#scrape",
+   "label": "Скрежет, P.13",
+   "uroven": 2
+  },
+  {
+   "href": "#lead",
+   "label": "Соло",
+   "uroven": 2
+  },
+  {
+   "href": "#fx",
+   "label": "Хорус, delay, реверб",
+   "uroven": 2
+  },
+  {
+   "href": "#switch",
+   "label": "Сменить звук внутри пьесы",
+   "uroven": 2
+  },
+  {
+   "href": "#bass",
+   "label": "Бас",
+   "uroven": 2
+  },
+  {
+   "href": "#takamine",
+   "label": "Takamine",
+   "uroven": 2
+  },
+  {
+   "href": "#measure",
+   "label": "Замеры на странице курса",
+   "uroven": 1
+  },
+  {
+   "href": "#sessions",
+   "label": "Быстро переключать звуки в Console",
+   "uroven": 2
+  },
+  {
+   "href": "#rec",
+   "label": "Когда нужен красный UAD REC",
+   "uroven": 2
+  },
+  {
+   "href": "#learn",
+   "label": "Научиться Paradise: пять коротких опытов",
+   "uroven": 1
+  },
+  {
+   "href": "#fix",
+   "label": "Если что-то не так",
+   "uroven": 1
+  },
+  {
+   "href": "#fm9",
+   "label": "Когда проще взять FM9",
+   "uroven": 1
+  },
+  {
+   "href": "#pl-start",
+   "label": "Все плагины: как этим пользоваться",
+   "uroven": 1
+  },
+  {
+   "href": "#pl-task",
+   "label": "Что я хочу → что взять",
+   "uroven": 1
+  },
+  {
+   "href": "#pl-stack",
+   "label": "Мой стек: что куда подключено",
+   "uroven": 1
+  },
+  {
+   "href": "#pl-where",
+   "label": "Где работает плагин и что попадёт в файл",
+   "uroven": 1
+  },
+  {
+   "href": "#pl-names",
+   "label": "DSP и native: как отличить",
+   "uroven": 2
+  },
+  {
+   "href": "#pl-licence",
+   "label": "Что оплачено",
+   "uroven": 2
+  },
+  {
+   "href": "#pl-load",
+   "label": "Если не хватает мощности",
+   "uroven": 2
+  },
+  {
+   "href": "#pl-paradise",
+   "label": "Paradise Guitar Studio 2 целиком",
+   "uroven": 1
+  },
+  {
+   "href": "#pl-p-amps",
+   "label": "Десять усилителей",
+   "uroven": 2
+  },
+  {
+   "href": "#pl-p-fx",
+   "label": "Педали и эффекты",
+   "uroven": 2
+  },
+  {
+   "href": "#pl-p-cabs",
+   "label": "Кабинеты: с какого начать",
+   "uroven": 2
+  },
+  {
+   "href": "#pl-learn",
+   "label": "В каком порядке учить",
+   "uroven": 1
+  },
+  {
+   "href": "#pl-chains",
+   "label": "Готовые цепочки для сведения",
+   "uroven": 1
+  },
+  {
+   "href": "#pl-send",
+   "label": "Реверб и delay — через шину",
+   "uroven": 2
+  },
+  {
+   "href": "#pl-all",
+   "label": "Каталог плагинов",
+   "uroven": 1
+  },
+  {
+   "href": "#pl-amps",
+   "label": "Гитарные и басовые усилители",
+   "uroven": 2
+  },
+  {
+   "href": "#pl-comp",
+   "label": "Компрессоры: держат громкость",
+   "uroven": 2
+  },
+  {
+   "href": "#pl-eq",
+   "label": "Эквалайзеры: меняют тембр",
+   "uroven": 2
+  },
+  {
+   "href": "#pl-strip",
+   "label": "Предусилители и целые каналы",
+   "uroven": 2
+  },
+  {
+   "href": "#pl-mod",
+   "label": "Хорус, вибрато, вращение",
+   "uroven": 2
+  },
+  {
+   "href": "#pl-space",
+   "label": "Delay, реверб, комнаты",
+   "uroven": 2
+  },
+  {
+   "href": "#pl-tape",
+   "label": "Лента и теплота",
+   "uroven": 2
+  },
+  {
+   "href": "#pl-voice",
+   "label": "Голос",
+   "uroven": 2
+  },
+  {
+   "href": "#pl-synth",
+   "label": "Инструменты: нужны клавиши или MIDI",
+   "uroven": 2
+  },
+  {
+   "href": "#pl-more",
+   "label": "Другие программы",
+   "uroven": 1
+  },
+  {
+   "href": "#pl-nolic",
+   "label": "Установлены, но не оплачены",
+   "uroven": 1
+  },
+  {
+   "href": "#src",
+   "label": "Откуда это и что не проверено",
+   "uroven": 1
+  },
+  {
+   "href": "#istochniki",
+   "label": "Источники",
+   "uroven": 1
+  }
+ ],
+ "istochniki": {
+  "1": {
+   "title": "Гайд «UAD Plug-ins»",
+   "url": "https://glebmutovkin.ru/gaidy/uad-plaginy/"
+  },
+  "2": {
+   "title": "Гайд по Logic, Apollo и FM9",
+   "url": "https://glebmutovkin.ru/gaidy/logic-apollo-fm9/"
+  },
+  "3": {
+   "title": "Paradise Guitar Studio 2: заводские пресеты и описания в файлах плагина"
+  },
+  "4": {
+   "title": "Проверка на своём оборудовании 26 и 30 декабря 2026 года"
+  }
+ }
+}
