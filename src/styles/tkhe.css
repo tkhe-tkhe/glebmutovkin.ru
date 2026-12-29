@@ -1114,3 +1114,75 @@ body:has(.polosa) .toc{top:4.2rem}
   white-space:nowrap;
 }
 .gaid .source-note a:hover{color:var(--fg)}
+
+/* --------------------------------------------------------------------------
+   Гайд «Гитара через Apollo»: то, чего нет у соседей.
+   Путь сигнала строкой, положения ручек сеткой, каталог плагинов с поиском.
+   Фильтры — не кнопки-плашки, а моноширинные метки: выбранная подчёркнута,
+   как активный пункт меню.
+   -------------------------------------------------------------------------- */
+.gaid [hidden]{display:none !important}
+
+/* путь сигнала: Гитара → Apollo → Logic */
+.gaid .cep{
+  font-family:var(--mono);font-size:.74rem;line-height:1.8;color:var(--fg-2);
+  margin:1.1rem 0;padding:.7rem 0;max-width:var(--measure-wide);
+  border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+}
+.gaid .cep b{font-weight:500;color:var(--fg)}
+
+/* положения ручек: название слева, число справа */
+article.razbor.gaid ul.ruchki{
+  list-style:none;margin:1.2rem 0 1.6rem;padding:0;max-width:var(--measure-wide);
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));column-gap:1.8rem;
+  font-family:var(--mono);font-size:.74rem;line-height:1.5;color:var(--fg-2);
+}
+.gaid ul.ruchki li{
+  display:flex;justify-content:space-between;gap:.8rem;margin:0;padding:.45rem 0;
+  border-bottom:1px solid var(--line-soft);
+}
+.gaid ul.ruchki b{font-weight:500;color:var(--fg);text-align:right}
+
+/* снимок узкого канала Console: во всю колонку он занял бы полтора экрана */
+.gaid figure.uzkij{max-width:20rem}
+
+/* каталог плагинов */
+.gaid .filters input{
+  display:block;width:100%;max-width:var(--measure);padding:.7rem 0;border:0;border-radius:0;
+  border-bottom:1px solid var(--fg-3);background:none;color:var(--fg);
+  font:400 1rem/1.4 var(--serif);-webkit-appearance:none;appearance:none;
+}
+.gaid .filters input::placeholder{color:var(--fg-3);opacity:1}
+.gaid .filters input:focus{outline:none;border-bottom-color:var(--fg)}
+.gaid .chips{display:flex;flex-wrap:wrap;gap:0 1.4rem;margin:.5rem 0 0}
+.gaid .chips button{
+  appearance:none;background:none;border:0;padding:.75rem 0;cursor:pointer;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--fg-2);
+}
+.gaid .chips button:hover{color:var(--fg)}
+.gaid .chips button[aria-pressed=true]{color:var(--fg);text-decoration:underline;text-underline-offset:4px}
+.gaid .chips button:focus-visible{outline:1px solid var(--fg);outline-offset:2px}
+.gaid .pl{
+  max-width:var(--measure-wide);margin:0;padding:1.4rem 0 1.2rem;border-top:1px solid var(--line-soft);
+}
+article.razbor.gaid .pl h4{
+  margin:0;font:600 1.05rem/1.3 var(--serif);letter-spacing:-.01em;text-transform:none;color:var(--fg);
+}
+.gaid .pl .status{margin:.35rem 0 .8rem}
+.gaid .pl p{margin:0 0 .45rem;font-size:.94rem;line-height:1.6}
+.gaid .pl p:last-child{margin:0}
+
+/* Телефон. Развёрнутое оглавление на полсотни строк отодвигало текст на два
+   экрана — остаётся сворачиваемое. Таблицы складываются: строка становится
+   записью, название столбца стоит перед значением (data-l). */
+@media(max-width:1179px){.reading:has(.vhod) .toc{display:none}}
+@media(max-width:720px){
+  .gaid .tbl:has(td[data-l]) thead{display:none}
+  .gaid .tbl:has(td[data-l]) :is(table,tbody,tr,td){display:block}
+  .gaid .tbl:has(td[data-l]) tr{padding:.8rem 0;border-bottom:1px solid var(--line)}
+  .gaid .tbl:has(td[data-l]) td{padding:.1rem 0;border:0}
+  .gaid .tbl td[data-l]:empty{display:none}
+  .gaid .tbl td[data-l]::before{
+    content:attr(data-l) ": ";font-family:var(--mono);font-size:.68rem;color:var(--fg-3);
+  }
+}
