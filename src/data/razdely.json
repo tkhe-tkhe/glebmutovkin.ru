@@ -6,7 +6,7 @@
   "muzyka_stihi": true,
   "esse": true,
   "razbory": true,
-  "gaidy": true,
+  "gaidy": false,
   "foto": true,
   "o_mne": true
 }
